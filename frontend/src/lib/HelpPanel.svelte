@@ -29,6 +29,8 @@
     <article>
       <h3>Install</h3>
       <p>From the project folder: <code>./install.sh</code> then <code>motion</code>. The script sees macOS or Linux, installs uv and Python 3.13, then ffmpeg if it is missing.</p>
+      <h3>Start and stop</h3>
+      <p>install.sh also puts launchers on the Desktop (or run <code>bash launchers/install-launchers.sh</code>): Start redactedMotion, Start redactedMosh, Start redactedClip, Start redacted Suite, and Stop. Each one stops an old copy on its port, rebuilds if the code changed, starts in the background, and opens the browser. On Linux, right-click for Update and start, or Stop. Logs: <code>~/Moshes/logs/motion.log</code>.</p>
     </article>
   </aside>
 </div>

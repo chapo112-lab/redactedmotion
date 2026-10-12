@@ -62,6 +62,8 @@ echo "Trying ff-tracking next. This can take a long time and is optional."
 echo "If it fails, the Tracker card still works with the OpenCV lens."
 bash "$ROOT/scripts/build_ff_tracking.sh" || true
 
+bash "$ROOT/launchers/install-launchers.sh" || echo "(Desktop launchers were not installed; run bash launchers/install-launchers.sh)"
+
 echo
-echo "Done. Run: motion"
+echo "Done. Run: motion, or double-click Start redactedMotion on the Desktop."
 echo "Films go to ~/Moshes/motion. Send to redactedMosh copies into ~/Moshes/media."
