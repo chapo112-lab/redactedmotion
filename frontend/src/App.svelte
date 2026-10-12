@@ -203,7 +203,7 @@
 {:else}
   <div class="shell">
     <header class="top">
-      <div class="brand">
+      <div class="brand logo-plate">
         <div class="mark">+</div>
         <div>
           <h1>redactedMotion</h1>

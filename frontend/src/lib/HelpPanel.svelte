@@ -23,6 +23,10 @@
       </article>
     {/each}
     <article>
+      <h3>Logo backdrop</h3>
+      <p>The animated code face behind the redactedMotion name is the suite backdrop, shared with redactedMosh and redactedClip. It is a small 320px WebP (about 230 KB), so it costs almost nothing. If your Mac or Linux desktop has Reduce motion turned on, a still frame shows instead.</p>
+    </article>
+    <article>
       <h3>Install</h3>
       <p>From the project folder: <code>./install.sh</code> then <code>motion</code>. The script sees macOS or Linux, installs uv and Python 3.13, then ffmpeg if it is missing.</p>
     </article>
