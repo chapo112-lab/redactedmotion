@@ -52,9 +52,7 @@ mkdir -p "${HOME}/.local/bin" "${HOME}/Moshes/motion" "${HOME}/Moshes/media"
 ln -sfn "$ROOT/bin/motion" "${HOME}/.local/bin/motion"
 chmod +x "$ROOT/bin/motion" "$ROOT/install.sh"
 
-if [[ -x "$ROOT/.venv/bin/python" ]]; then
-  "$ROOT/.venv/bin/python" "$ROOT/scripts/make_guide.py" || echo "Guide PDF skipped."
-fi
+# docs/guide.pdf ships in the repo; install.sh leaves it alone so git pull stays clean.
 
 echo
 echo "Studio is installed. Open a new terminal if 'motion' is not found, then run:"

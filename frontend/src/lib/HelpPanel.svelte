@@ -24,7 +24,7 @@
     {/each}
     <article>
       <h3>Logo backdrop</h3>
-      <p>The animated code face behind the redactedMotion name is the suite backdrop, shared with redactedMosh and redactedClip. It is a small 320px WebP (about 230 KB), so it costs almost nothing. If your Mac or Linux desktop has Reduce motion turned on, a still frame shows instead.</p>
+      <p>The animated code face behind the redactedMotion name is the suite backdrop, shared with redactedMosh and redactedClip. The whole face shows, ears included, scaled to fit, with the name across its chin. It is a small WebP (about 270 KB), so it costs almost nothing. If your Mac or Linux desktop has Reduce motion turned on, a still frame shows instead.</p>
     </article>
     <article>
       <h3>Install</h3>
