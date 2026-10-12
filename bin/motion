@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Start redactedMotion. `motion` serves the built UI. `motion dev` runs Vite.
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$SOURCE" ]]; do
+  DIR="$(cd "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+ROOT="$(cd "$(dirname "$SOURCE")/.." && pwd)"
+
+PY="$ROOT/.venv/bin/python"
+if [[ ! -x "$PY" ]]; then
+  echo "Run ./install.sh from the project folder first."
+  exit 1
+fi
+
+export PATH="$ROOT/.venv/bin:${HOME}/.local/bin:${PATH}"
+API_PORT="${MOTION_API_PORT:-8741}"
+UI_PORT="${MOTION_UI_PORT:-8742}"
+MODE="${1:-serve}"
+mkdir -p "${HOME}/Moshes/motion" "${HOME}/Moshes/media"
+
+API_PID=""
+cleanup() {
+  if [[ -n "$API_PID" ]]; then
+    kill "$API_PID" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT INT TERM
+
+cd "$ROOT"
+if [[ "$MODE" == "dev" || ! -d "$ROOT/frontend/dist" ]]; then
+  echo "API  http://127.0.0.1:${API_PORT}"
+  echo "Open http://127.0.0.1:${UI_PORT}"
+  "$PY" -m uvicorn backend.main:app --host 0.0.0.0 --port "$API_PORT" &
+  API_PID=$!
+  cd "$ROOT/frontend"
+  npm run dev -- --host 0.0.0.0 --port "$UI_PORT"
+else
+  echo "Open http://127.0.0.1:${API_PORT}"
+  export MOTION_STATIC=1
+  exec "$PY" -m uvicorn backend.main:app --host 0.0.0.0 --port "$API_PORT"
+fi
