@@ -114,7 +114,8 @@ def main() -> None:
         "Pointing any clip — a ManimGX export or a code-screen grab — always uses that lens, "
         "because the upstream shader reads its own flat.mp4, not an arbitrary file.\n\n"
         "Logo backdrop: the animated code face behind the redactedMotion name is the suite backdrop, "
-        "the same one redactedMosh and redactedClip use. It is a 320px animated WebP of about 230 KB "
+        "the same one redactedMosh and redactedClip use. The whole face shows, ears included, scaled to fit, with the name across its chin. "
+        "It is an animated WebP of about 270 KB "
         "(cut down from a 9.5 MB GIF). With Reduce motion on in macOS or Linux settings, a still frame shows.\n\n"
         "Engines: ManimGX (https://github.com/academa-labs/manimgx) renders the pictures. "
         "Do not install the manim package. This app does not reimplement either engine.",
