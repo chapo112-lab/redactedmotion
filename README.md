@@ -4,12 +4,29 @@ Line-art motion for glitch work. Sister app to redactedMosh: black frames, strok
 
 Pick a card, move a slider, hit the green button. No manual. One job at a time.
 
-## Run
+## Install
+
+macOS (Apple silicon or Intel):
 
 ```bash
-./install.sh
+git clone https://github.com/chapo112-lab/redactedmotion.git ~/redactedmotion && cd ~/redactedmotion && ./install.sh
+```
+
+Linux (ZorinOS, Ubuntu, and other Debian-family systems):
+
+```bash
+git clone https://github.com/chapo112-lab/redactedmotion.git ~/redactedmotion && cd ~/redactedmotion && ./install.sh
+```
+
+Then launch it:
+
+```bash
 motion
 ```
+
+If the shell says `motion` is not found, open a new terminal, or run `~/.local/bin/motion`. `motion dev` runs the Vite dev server next to the API.
+
+`install.sh` sees macOS or Linux. It installs [uv](https://docs.astral.sh/uv/), Python 3.13, [ManimGX](https://github.com/academa-labs/manimgx), ffmpeg if it is missing, and the UI. The last step tries to build [ff-tracking](https://github.com/mrsarac/ff-tracking). If that build fails, the app still runs.
 
 `install.sh` sees macOS or Linux. It installs [uv](https://docs.astral.sh/uv/), Python 3.13, [ManimGX](https://github.com/academa-labs/manimgx), ffmpeg if it is missing, and the UI. The last step tries to build [ff-tracking](https://github.com/mrsarac/ff-tracking). If that build fails, the app still runs.
 
