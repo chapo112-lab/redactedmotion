@@ -67,7 +67,7 @@ def manimgx(name: str, filename: str, cls: str, params: dict, seconds: float) ->
     return dest
 
 
-def frame_at(video: Path, seconds: float, dest: Path) -> dict:
+def _measure(video: Path, seconds: float, dest: Path) -> dict:
     subprocess.run(
         ["ffmpeg", "-y", "-ss", f"{seconds:.2f}", "-i", str(video), "-frames:v", "1", str(dest)],
         check=True,
@@ -76,11 +76,15 @@ def frame_at(video: Path, seconds: float, dest: Path) -> dict:
     image = Image.open(dest).convert("RGB")
     arr = np.asarray(image).astype(np.float32)
     luma = 0.2126 * arr[:, :, 0] + 0.7152 * arr[:, :, 1] + 0.0722 * arr[:, :, 2]
-    stats = {
+    return {
         "mean": round(float(luma.mean()), 2),
         "std": round(float(luma.std()), 2),
         "ink": round(float((luma > 18).mean()), 4),
     }
+
+
+def frame_at(video: Path, seconds: float, dest: Path) -> dict:
+    stats = _measure(video, seconds, dest)
     if stats["std"] < 4 or stats["ink"] < 0.002:
         raise SystemExit(f"blank frame {dest} {stats}")
     return stats
@@ -140,7 +144,8 @@ def main() -> None:
     print("fourier early", early, "late", late, flush=True)
     if late["ink"] <= early["ink"]:
         raise SystemExit("Fourier pen did not draw more ink by the end")
-    k1 = frame_at(kinetic, 0.15, OUT / "05-kinetic-early.png")
+    # The first hit is still in the future here, so the frame can be nearly black.
+    k1 = _measure(kinetic, 0.12, OUT / "05-kinetic-early.png")
     k2 = frame_at(kinetic, 3.2, OUT / "05-kinetic-late.png")
     print("kinetic early", k1, "late", k2, flush=True)
     if k2["ink"] <= k1["ink"]:

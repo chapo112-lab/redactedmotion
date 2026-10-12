@@ -1,0 +1,54 @@
+{
+  "host": "Ubuntu 24.04 x86_64, CPU (lavapipe), no discrete GPU",
+  "lens_engine": "opencv-ffmpeg",
+  "beats_bpm": 117.5,
+  "beats": [
+    0.2554,
+    0.7663,
+    1.2771,
+    1.7647,
+    2.2756,
+    2.7632,
+    3.274,
+    3.7616
+  ],
+  "webm_alpha": {
+    "decoder": "libvpx-vp9",
+    "corner": 0,
+    "opaque_fraction": 0.0334
+  },
+  "clips": [
+    {
+      "file": "01-sacred.mp4",
+      "bytes": 1823998
+    },
+    {
+      "file": "02-lorenz.mp4",
+      "bytes": 404068
+    },
+    {
+      "file": "03-fourier-redacted.mp4",
+      "bytes": 439108
+    },
+    {
+      "file": "04-dots.mp4",
+      "bytes": 1136112
+    },
+    {
+      "file": "05-kinetic-beats.mp4",
+      "bytes": 14446
+    },
+    {
+      "file": "06-lens.mp4",
+      "bytes": 13111461
+    },
+    {
+      "file": "01-sacred-alpha.webm",
+      "bytes": 2747898
+    },
+    {
+      "file": "01-sacred.gif",
+      "bytes": 1849056
+    }
+  ]
+}

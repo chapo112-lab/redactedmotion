@@ -43,7 +43,17 @@ def detect(path: Path) -> dict:
         raise RuntimeError("That clip is too short to find a beat.")
     tempo, beats = librosa.beat.beat_track(y=samples, sr=rate, units="time")
     bpm = float(np.atleast_1d(tempo)[0])
-    times = [round(float(b), 4) for b in np.atleast_1d(beats)]
+    times = [round(float(b), 4) for b in np.atleast_1d(beats) if np.isfinite(b)]
+    # Sparse clicks (and some dry percussion) leave beat_track with nothing.
+    # Onsets still land on the hits, which is what the cards lock to.
+    if bpm < 1 or len(times) < 2:
+        onsets = librosa.onset.onset_detect(y=samples, sr=rate, units="time")
+        times = [round(float(b), 4) for b in np.atleast_1d(onsets) if np.isfinite(b)]
+        if len(times) >= 2:
+            gaps = np.diff(times)
+            gaps = gaps[(gaps > 0.18) & (gaps < 2.2)]
+            if gaps.size:
+                bpm = 60.0 / float(np.median(gaps))
     bars = times[::4]
     wave = _wave(samples, 160)
     return {
