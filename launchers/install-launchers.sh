@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installs double-click launchers for the redacted suite (redactedMosh,
-# redactedClip, redactedMotion, and all three as "redacted Suite") plus Stop.
+# redactedClip, redactedMotion, redactedGlyph, and all of them as "redacted Suite") plus Stop.
 #   bash launchers/install-launchers.sh            # install / refresh
 #   bash launchers/install-launchers.sh --remove   # take them off again
 # Mac: small .app bundles on the Desktop. Linux (Zorin, Ubuntu): .desktop files
@@ -10,7 +10,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SHARE="$HOME/.local/share/redacted"
 OS="$(uname -s)"
-NAMES=("redactedMosh:mosh" "redactedClip:clip" "redactedMotion:motion" "redacted Suite:suite")
+NAMES=("redactedMosh:mosh" "redactedClip:clip" "redactedMotion:motion" "redactedGlyph:glyph" "redacted Suite:suite")
 
 if [[ "$OS" == Darwin ]]; then
 	DESK="$HOME/Desktop"
@@ -30,8 +30,10 @@ remove() {
 [[ "${1:-}" == --remove ]] && { remove; exit 0; }
 
 mkdir -p "$SHARE" "$HOME/Moshes/logs" "$HOME/.config/redacted"
-cp "$HERE/redacted.sh" "$SHARE/redacted.sh"
-chmod +x "$SHARE/redacted.sh"
+# Replace, never overwrite in place: the launcher may be running this installer.
+cp "$HERE/redacted.sh" "$SHARE/redacted.sh.new"
+chmod +x "$SHARE/redacted.sh.new"
+mv -f "$SHARE/redacted.sh.new" "$SHARE/redacted.sh"
 cp "$HERE/icon.png" "$SHARE/icon.png"
 
 # Remember where this repo lives (the launcher also finds ~/OpenMosh, ~/openmosh, ...).
@@ -40,6 +42,7 @@ case "$(git -C "$REPO" remote get-url origin 2>/dev/null || git -C "$REPO" remot
 	*openmosh*|*OpenMosh*) echo "$REPO" >"$HOME/.config/redacted/mosh.path" ;;
 	*redactedclip*|*redactedClip*) echo "$REPO" >"$HOME/.config/redacted/clip.path" ;;
 	*redactedmotion*|*redactedMotion*) echo "$REPO" >"$HOME/.config/redacted/motion.path" ;;
+	*redactedglyph*|*redactedGlyph*) echo "$REPO" >"$HOME/.config/redacted/glyph.path" ;;
 esac
 
 mac_app() { # mac_app "<App name>" "<args to redacted.sh>"
@@ -114,7 +117,7 @@ if [[ "$OS" == Darwin ]]; then
 	done
 	mac_app "Update redacted Suite" "start suite --pull"
 	mac_app "Stop redacted Suite" "stop suite"
-	echo "Launchers are on your Desktop: Start redactedMosh / redactedClip / redactedMotion / redacted Suite, Update redacted Suite, Stop redacted Suite."
+	echo "Launchers are on your Desktop: Start redactedMosh / redactedClip / redactedMotion / redactedGlyph / redacted Suite, Update redacted Suite, Stop redacted Suite."
 	echo "The first time, macOS may ask; right-click the app and pick Open."
 else
 	for pair in "${NAMES[@]}"; do
